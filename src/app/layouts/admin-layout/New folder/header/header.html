@@ -1,0 +1,43 @@
+<header class="topbar">
+
+  <div class="left-block">
+    <button class="icon-btn" (click)="onToggleSidebar()" aria-label="Toggle sidebar">
+      <i class="pi pi-bars"></i>
+    </button>
+
+    <div class="greeting">
+      <h3>Welcome back, Admin 👋</h3>
+      <span>Here's what's happening today</span>
+    </div>
+  </div>
+
+  <div class="right-block">
+
+    <div class="search-pill">
+      <i class="pi pi-search"></i>
+      <input type="text" placeholder="Quick search..." />
+    </div>
+
+    <button class="icon-btn notif-btn" aria-label="Notifications">
+      <i class="pi pi-bell"></i>
+      <span class="notif-dot" *ngIf="notificationCount > 0">{{ notificationCount }}</span>
+    </button>
+
+    <button class="new-btn">
+      <i class="pi pi-plus"></i>
+      <span>New</span>
+    </button>
+
+    <button class="user-pill" (click)="userMenu.toggle($event)">
+      <div class="avatar">A</div>
+      <div class="user-text">
+        <span class="user-name">Admin</span>
+        <span class="user-role">HR Manager</span>
+      </div>
+      <i class="pi pi-angle-down"></i>
+    </button>
+    <p-menu #userMenu [model]="userMenuItems" [popup]="true"></p-menu>
+
+  </div>
+
+</header>

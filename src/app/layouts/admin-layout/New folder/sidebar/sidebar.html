@@ -1,0 +1,68 @@
+<aside class="sidebar">
+
+  <!-- Logo -->
+  <div class="logo-block">
+    <div class="logo-badge">
+      <i class="pi pi-bolt"></i>
+    </div>
+    <span class="logo-text">HRMS</span>
+  </div>
+
+  <!-- Search -->
+  <div class="search-block">
+    <p-autoComplete
+      [(ngModel)]="searchValue"
+      [suggestions]="suggestions"
+      (completeMethod)="completeMethod($event)"
+      placeholder="Search menu..."
+      inputStyleClass="w-full"
+      styleClass="w-full"
+      scrollHeight="14rem">
+    </p-autoComplete>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="nav-block">
+    <ng-container *ngFor="let item of navItems">
+
+      <!-- Leaf item -->
+      <a
+        *ngIf="!item.children"
+        [routerLink]="item.route"
+        routerLinkActive="active"
+        class="nav-item">
+        <i [class]="item.icon"></i>
+        <span>{{ item.label }}</span>
+      </a>
+
+      <!-- Group item -->
+      <div *ngIf="item.children" class="nav-group">
+        <button class="nav-item nav-group-toggle" (click)="toggleGroup(item)">
+          <i [class]="item.icon"></i>
+          <span>{{ item.label }}</span>
+          <i class="pi pi-chevron-down chevron" [class.rotated]="item.expanded"></i>
+        </button>
+
+        <div class="nav-children" [class.open]="item.expanded">
+          <a
+            *ngFor="let child of item.children"
+            [routerLink]="child.route"
+            routerLinkActive="active"
+            class="nav-item nav-child">
+            <i [class]="child.icon"></i>
+            <span>{{ child.label }}</span>
+          </a>
+        </div>
+      </div>
+
+    </ng-container>
+  </nav>
+
+  <!-- Bottom promo card -->
+  <div class="promo-card">
+    <i class="pi pi-star"></i>
+    <p>Upgrade to HRMS Pro for advanced analytics</p>
+    <button class="promo-btn">Upgrade</button>
+  </div>
+
+</aside>
